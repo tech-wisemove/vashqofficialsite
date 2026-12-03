@@ -25,6 +25,8 @@ export default defineConfig({
     // - Custom domain root: https://home.vashq.com/
    base: './',
    root: resolve(__dirname, 'src'),   // ✅ keeps dev server working
+   // Read .env files (VITE_API_BASE_URL) from the project root, not from src/
+   envDir: resolve(__dirname),
    publicDir: resolve(__dirname, 'public'),
    plugins: [copyBlogAssets()],
    server: {

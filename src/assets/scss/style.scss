@@ -2240,6 +2240,448 @@
 }
 
 
+/* =========================================
+   TESTIMONIALS - INTERACTIVE MARQUEE
+   (JS driven: arrows, drag and swipe)
+========================================= */
+
+/* Vertical page scroll stays native on touch,
+   horizontal swipes are handled by the marquee */
+
+.vashq-testimonial-marquee {
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.vashq-testimonial-marquee.is-dragging {
+    cursor: grabbing;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.vashq-testimonial-marquee img {
+    -webkit-user-drag: none;
+}
+
+/* The controller replaces the CSS keyframe animation.
+   If JavaScript fails, data-marquee is never set and the
+   original CSS animation keeps working. */
+
+.vashq-testimonial-track[data-marquee="js"] {
+    animation: none !important;
+}
+
+
+/* While the review modal is open, every animation outside the
+   modal is paused (other marquees, ripples, floating images).
+   They continue from the same point when the modal closes.
+   The modal and its own animations are not affected. */
+
+body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *),
+body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::before,
+body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::after {
+    animation-play-state: paused !important;
+}
+
+
+/* Review created date */
+
+.vashq-review-date {
+    display: block;
+    margin-top: 3px;
+
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   TESTIMONIALS - CONTROLS
+========================================= */
+
+.vashq-review-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-top: 18px;
+    padding: 0 20px;
+}
+
+.vashq-review-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    padding: 0;
+
+    background: #ffffff;
+    border: 1px solid #dce7ff;
+    border-radius: 12px;
+
+    color: #2864e8;
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(16, 24, 40, 0.03);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vashq-review-nav:hover {
+    background: #2864e8;
+    border-color: #2864e8;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 22px rgba(40, 100, 232, 0.2);
+}
+
+.vashq-review-nav:focus-visible,
+.vashq-write-review:focus-visible {
+    outline: 3px solid rgba(40, 100, 232, 0.35);
+    outline-offset: 2px;
+}
+
+.vashq-write-review {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 0 26px;
+
+    background: linear-gradient(110deg, #1769ff, #0d55d9);
+    border: none;
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(23, 105, 255, 0.18);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vashq-write-review i {
+    font-size: 16px;
+}
+
+.vashq-write-review:hover {
+    background: linear-gradient(110deg, #0d55d9, #0845bc);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 24px rgba(23, 105, 255, 0.25);
+}
+
+
+/* =========================================
+   WRITE A REVIEW MODAL
+   (extends the Book Demo modal design)
+========================================= */
+
+/* The form is taller than the demo form,
+   so let the modal scroll on short screens */
+
+.vashq-review-modal .modal-dialog {
+    max-height: none;
+}
+
+.vashq-review-modal .vashq-demo-header {
+    padding-bottom: 12px;
+}
+
+
+/* Fieldset reset (rating) */
+
+.vashq-review-modal .vashq-rating-field {
+    min-width: 0;
+    margin: 0 0 14px;
+    padding: 0;
+
+    border: 0;
+}
+
+.vashq-review-modal .vashq-rating-field legend {
+    float: none;
+    width: auto;
+    margin: 0 0 5px;
+    padding: 0;
+
+    color: #26344a;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* Star rating: DOM order is 5 to 1, shown 1 to 5 */
+
+.vashq-star-rating {
+    position: relative;
+
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+
+    gap: 4px;
+}
+
+.vashq-star-rating input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.vashq-review-modal .vashq-star-rating label {
+    display: block;
+    margin: 0;
+    padding: 0 1px;
+
+    color: #d5dce8;
+
+    font-size: 32px;
+    line-height: 1.1;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.vashq-star-rating label::before {
+    content: "\2605";
+}
+
+.vashq-star-rating input:checked ~ label {
+    color: #f5a623;
+}
+
+/* Hover preview */
+
+.vashq-star-rating:hover input:checked ~ label {
+    color: #d5dce8;
+}
+
+.vashq-review-modal .vashq-star-rating:hover label:hover,
+.vashq-review-modal .vashq-star-rating:hover label:hover ~ label {
+    color: #f5a623;
+}
+
+.vashq-star-rating label:hover {
+    transform: scale(1.12);
+}
+
+.vashq-star-rating input:focus-visible + label {
+    outline: 2px solid rgba(23, 105, 255, 0.55);
+    outline-offset: 2px;
+
+    border-radius: 6px;
+}
+
+.vashq-rating-field.is-invalid .vashq-star-rating label {
+    color: #f3c6cb;
+}
+
+
+/* Textarea (matches .vashq-demo-input-wrap input) */
+
+.vashq-review-textarea {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    padding: 12px 15px;
+
+    border: 1px solid rgba(219, 231, 248, 0.85);
+    border-radius: 9px;
+
+    background: rgba(248, 251, 255, 0.85);
+
+    color: #172033;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+
+    resize: vertical;
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+.vashq-review-textarea::placeholder {
+    color: #a0aec0;
+    font-size: 11px;
+}
+
+.vashq-review-textarea:focus {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: #1769ff;
+
+    box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.09);
+}
+
+.vashq-review-textarea-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.vashq-review-counter {
+    flex-shrink: 0;
+    margin-left: auto;
+
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+
+/* Validation */
+
+.vashq-field-error {
+    margin: 5px 0 0;
+
+    color: #dc3545;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.vashq-field-error[hidden] {
+    display: none;
+}
+
+.vashq-review-textarea-meta .vashq-field-error {
+    margin: 0;
+}
+
+.vashq-review-modal .vashq-demo-input-wrap.is-invalid input,
+.vashq-review-textarea.is-invalid {
+    border-color: #dc3545;
+
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08);
+}
+
+.vashq-form-alert {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+
+    background: #fff4f4;
+    border: 1px solid #ffd7d7;
+    border-radius: 9px;
+
+    color: #b42318;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.vashq-form-alert[hidden] {
+    display: none;
+}
+
+
+/* Submit loading state */
+
+.vashq-review-modal .vashq-demo-submit.is-loading {
+    opacity: 0.85;
+
+    cursor: progress;
+    pointer-events: none;
+}
+
+.vashq-spinner {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+
+    animation: vashq-spin 0.7s linear infinite;
+}
+
+@keyframes vashq-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   TESTIMONIALS - RESPONSIVE
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .vashq-review-controls {
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .vashq-review-nav {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+
+        font-size: 16px;
+    }
+
+    .vashq-write-review {
+        min-height: 42px;
+        padding: 0 18px;
+
+        font-size: 12px;
+    }
+
+    .vashq-review-date {
+        font-size: 9px;
+    }
+
+    .vashq-review-modal .vashq-star-rating label {
+        font-size: 36px;
+    }
+
+    .vashq-review-modal .modal-body {
+        padding: 50px 24px 28px;
+    }
+}
+
+
 
 /* =========================================
    VASHQ BUSINESS GALLERY
