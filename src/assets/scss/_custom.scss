@@ -76,11 +76,71 @@
   height: 100%;
 }
 
+#howItWorksCarousel .carousel-inner {
+  aspect-ratio: 4 / 5;
+  background: #f8fafc;
+}
+
+#howItWorksIndicators {
+  gap: 4px;
+  margin-bottom: 0.75rem;
+}
+
+#howItWorksIndicators button {
+  flex: 0 1 18px;
+  min-width: 6px;
+  margin: 0;
+}
+
 .how-it-works-carousel__img {
   height: 100%;
   width: 100%;
   object-fit: contain;
   background: #f8fafc;
+}
+
+@media (max-width: 1199.98px) {
+  #how-it-works .col-xl-6 > .card {
+    max-width: min(520px, 100%);
+    margin-inline: auto;
+    height: auto !important;
+  }
+
+  #howItWorksCarousel,
+  #howItWorksCarousel .carousel-inner,
+  #howItWorksCarousel .carousel-item {
+    height: auto;
+  }
+
+  #howItWorksCarousel .carousel-inner {
+    aspect-ratio: 4 / 5;
+  }
+
+  #howItWorksCarousel .how-it-works-carousel__img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #how-it-works .mb-10 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  #howItWorksCarousel .carousel-control-prev,
+  #howItWorksCarousel .carousel-control-next {
+    width: 14%;
+  }
+
+  #howItWorksIndicators {
+    gap: 3px;
+    margin-bottom: 0.55rem;
+  }
+
+  #howItWorksIndicators button {
+    flex: 0 1 12px;
+    min-width: 4px;
+  }
 }
 
 #features-hero .col-lg-5 {
@@ -167,13 +227,11 @@
   }
 }
 
-// Prevent accidental horizontal page scroll on phones (common after deploy)
-@media (max-width: 991.98px) {
-  html,
-  body {
-    overflow-x: clip;
-    max-width: 100%;
-  }
+// Prevent accidental horizontal page scroll across all viewports
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .animate {
@@ -427,6 +485,7 @@ section.position-relative > .container {
 .location-combobox__list--portal {
   position: fixed !important;
   right: auto !important;
+  max-width: calc(100vw - 24px);
   z-index: 2000 !important;
 }
 
@@ -453,13 +512,14 @@ section.position-relative > .container {
   border-color: $danger;
 }
 
-// Book Demo modal: mobile-safe layout (works the same in local + GitHub Pages build)
+// Book Demo modal: mobile-safe layout + internal scroll on short viewports
 #bookDemoModal .modal-content {
-  overflow: visible;
+  overflow: hidden;
 }
 
 #bookDemoModal .modal-body {
   overflow-x: hidden;
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -469,7 +529,28 @@ section.position-relative > .container {
 }
 
 #bookDemoModal .modal-x {
+  position: absolute;
+  top: 14px;
+  right: 16px;
   z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (min-width: 576px) {
+  #bookDemoModal .modal-dialog,
+  #bookDemoModal .modal-content {
+    max-height: calc(100dvh - 2rem);
+  }
 }
 
 @media (max-width: 575.98px) {
@@ -477,15 +558,16 @@ section.position-relative > .container {
     border-radius: 0 !important;
     box-shadow: none !important;
     min-height: 100%;
+    max-height: none;
   }
 
   #bookDemoModal .modal-body {
-    padding-top: 2.75rem !important;
+    padding-top: 3.25rem !important;
   }
 
   #bookDemoModal .modal-x {
     top: max(10px, env(safe-area-inset-top));
-    right: max(10px, env(safe-area-inset-right));
+    right: max(12px, env(safe-area-inset-right));
   }
 }
 
@@ -715,8 +797,29 @@ body.modal-open .floating-actions {
 }
 
 .blog-cover img {
-  width: min(220px, 58%);
+  width: min(300px, 78%);
+  max-width: 100%;
   height: auto;
+}
+
+.blog-article > section:first-child,
+#demo.py-8 {
+  padding-top: 6.5rem !important;
+}
+
+@media (min-width: 992px) {
+  .blog-article > section:first-child,
+  #demo.py-8 {
+    padding-top: 7.5rem !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #demo .form-control,
+  #demo .form-select {
+    font-size: 16px;
+    min-height: 46px;
+  }
 }
 
 .blog-toc ol {
@@ -739,6 +842,7 @@ body.modal-open .floating-actions {
   font-size: 1.05rem;
   line-height: 1.75;
   color: $gray-700;
+  overflow-wrap: anywhere;
 }
 
 .blog-prose > * + * {
@@ -1155,15 +1259,15 @@ body.modal-open .floating-actions {
 @media (max-width: 575px) {
 
     .what-we-do-hero {
-        min-height: 550px;
+        min-height: 500px;
     }
 
     .what-we-do-content {
-        padding: 0 25px;
+        padding: 74px 20px 28px;
     }
 
     .what-we-do-text h1 {
-        font-size: 42px;
+        font-size: clamp(32px, 10.5vw, 42px);
         letter-spacing: -1px;
     }
 
@@ -1531,7 +1635,7 @@ body.modal-open .floating-actions {
     align-items: center;
     justify-content: center;
 
-    padding: 20px;
+    padding: 58px 18px 20px;
 
     background: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(7px);
@@ -1561,8 +1665,8 @@ body.modal-open .floating-actions {
 .vvf-modal-content {
     position: relative;
 
-    width: min(390px, 90vw);
-    max-height: 88vh;
+    width: min(390px, 90vw, calc((100dvh - 108px) * 9 / 16));
+    max-height: calc(100dvh - 96px);
 
     aspect-ratio: 9 / 16;
 
@@ -1618,11 +1722,11 @@ body.modal-open .floating-actions {
 .vvf-close {
     position: absolute;
 
-    top: -48px;
+    top: -50px;
     right: 0;
 
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
 
     display: flex;
     align-items: center;
@@ -1719,12 +1823,12 @@ body.modal-open .floating-actions {
     }
 
     .vvf-modal-content {
-        width: min(340px, 86vw);
-        max-height: 78vh;
+        width: min(340px, 88vw, calc((100dvh - 108px) * 9 / 16));
+        max-height: calc(100dvh - 96px);
     }
 
     .vvf-close {
-        top: -45px;
+        top: -50px;
     }
 
 }
@@ -2050,7 +2154,7 @@ body.modal-open .floating-actions {
     align-items: center;
     justify-content: center;
 
-    padding: 20px;
+    padding: 58px 18px 20px;
 
     background: rgba(0, 0, 0, 0.92);
     backdrop-filter: blur(8px);
@@ -2078,8 +2182,8 @@ body.modal-open .floating-actions {
 .vif-modal-content {
     position: relative;
 
-    width: min(390px, 90vw);
-    max-height: 88vh;
+    width: min(390px, 90vw, calc((100dvh - 108px) * 9 / 16));
+    max-height: calc(100dvh - 96px);
 
     aspect-ratio: 9 / 16;
 
@@ -2132,11 +2236,11 @@ body.modal-open .floating-actions {
 .vif-modal-close {
     position: absolute;
 
-    top: -48px;
+    top: -50px;
     right: 0;
 
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
 
     display: flex;
     align-items: center;
@@ -2272,8 +2376,8 @@ body.modal-open .floating-actions {
     }
 
     .vif-modal-content {
-        width: min(340px, 86vw);
-        max-height: 78vh;
+        width: min(340px, 88vw, calc((100dvh - 108px) * 9 / 16));
+        max-height: calc(100dvh - 96px);
     }
 
 }

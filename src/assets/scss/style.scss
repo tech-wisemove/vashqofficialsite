@@ -30,8 +30,8 @@
 
 .carwash-hero {
     position: relative;
-    height: 680px;
     min-height: 100vh;
+    height: auto;
 
     display: flex;
     align-items: center;
@@ -40,7 +40,7 @@
     isolation: isolate;
 
     margin-top: 0;
-    padding-top: 100px;
+    padding-top: 90px;
 
     /* Fallback image */
     background-image: url("../images/pressure-of-water.webp");
@@ -164,7 +164,7 @@
 
     z-index: 3;
 
-    padding-top: 100px;
+    padding-top: 64px;
     padding-bottom: 80px;
 }
 
@@ -212,7 +212,7 @@
 
     color: #ffffff;
 
-    font-size: 56px;
+    font-size: clamp(36px, 3.8vw, 56px);
     font-weight: bolder;
 
     line-height: 1.12;
@@ -383,66 +383,6 @@
     height: 1px;
 
     background: #62d9ff;
-}
-
-
-/* ==============================
-   MOBILE RESPONSIVE
-============================== */
-
-@media (max-width: 767px) {
-
-    .carwash-hero {
-        min-height: 100vh;
-        height: 680px;
-
-        background-position: center;
-    }
-
-    .carwash-hero-video {
-        object-position: center;
-    }
-
-    .carwash-hero-content {
-        padding-top: 80px;
-        padding-bottom: 60px;
-    }
-
-    .carwash-hero h1 {
-        font-size: 36px;
-        line-height: 1.2;
-        letter-spacing: -1px;
-    }
-
-    .carwash-hero-text > p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .carwash-btn {
-        font-size: 15px;
-    }
-
-    .carwash-hero::after {
-        height: 120px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .carwash-hero h1 {
-        font-size: 29px;
-    }
-
-    .carwash-hero-buttons {
-        width: 100%;
-    }
-
-    .carwash-btn-primary {
-        width: 100%;
-    }
-
 }
 
 
@@ -640,6 +580,16 @@
 #faq {
   position: relative;
   overflow: hidden;
+}
+
+#faq.py-8 {
+  padding-top: 6.75rem !important;
+}
+
+@media (min-width: 992px) {
+  #faq.py-8 {
+    padding-top: 7.75rem !important;
+  }
 }
 
 /* Small FAQ Label */
@@ -889,7 +839,7 @@
    TOGGLE WRAPPER
 ======================================== */
 
-.vashq-toggle-wrapper {
+.vashq-comparison .vashq-toggle-wrapper {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -898,19 +848,8 @@
     text-align: center;
 }
 
-/* CENTER RIPPLE EFFECT */
-
-.vashq-section[data-state="true"] 
-.vashq-toggle-wrapper::before,
-.vashq-section[data-state="true"] 
-.vashq-toggle-wrapper::after {
-    border-color: rgba(48, 112, 249, 0.7);
-}
-
-
-
-.vashq-toggle-wrapper::before,
-.vashq-toggle-wrapper::after {
+.vashq-comparison .vashq-toggle-wrapper::before,
+.vashq-comparison .vashq-toggle-wrapper::after {
     content: "";
     position: absolute;
 
@@ -926,7 +865,7 @@
     z-index: 0;
 }
 
-.vashq-toggle-wrapper::after {
+.vashq-comparison .vashq-toggle-wrapper::after {
     animation-delay: 1.5s;
 }
 
@@ -1553,7 +1492,9 @@
     width: 260px;
     height: 260px;
 
-    margin-bottom: 26px;
+    margin-bottom: 0;
+    overflow: hidden;
+    border-radius: 50%;
 }
 
 /* CENTER RINGS */
@@ -1776,10 +1717,11 @@
 
 .vashq-status {
     margin: 0;
-    color: #ffff;
+    color: #ffffff;
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 1px;
+    line-height: 1.25;
 
     transition: color 650ms ease;
 }
@@ -1852,6 +1794,7 @@
     padding-left: 150px;
     padding-right: 150px;
     border-radius: 50px;
+    overflow: hidden;
 }
 
 
@@ -2284,18 +2227,6 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 }
 
 
-/* Review created date */
-
-.vashq-review-date {
-    display: block;
-    margin-top: 3px;
-
-    color: #98a2b3;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-
 /* =========================================
    TESTIMONIALS - CONTROLS
 ========================================= */
@@ -2404,10 +2335,13 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 ========================================= */
 
 /* The form is taller than the demo form,
-   so let the modal scroll on short screens */
+   so let the modal body scroll cleanly on short screens */
 
-.vashq-review-modal .modal-dialog {
-    max-height: none;
+@media (min-width: 576px) {
+    .vashq-review-modal .modal-dialog,
+    .vashq-review-modal .modal-content {
+        max-height: calc(100dvh - 2rem);
+    }
 }
 
 .vashq-review-modal .vashq-demo-header {
@@ -2462,14 +2396,18 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 }
 
 .vashq-review-modal .vashq-star-rating label {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     margin: 0;
-    padding: 0 1px;
+    padding: 0 2px;
 
     color: #d5dce8;
 
     font-size: 32px;
-    line-height: 1.1;
+    line-height: 1;
 
     cursor: pointer;
 
@@ -2613,6 +2551,136 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 }
 
 
+/* Optional profile photo (same rounded square as the review cards) */
+
+.vashq-photo-row {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.vashq-photo-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+
+    background: #eaf1ff;
+    border: 1px solid #dce7ff;
+    border-radius: 10px;
+
+    color: #2864e8;
+
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+
+    overflow: hidden;
+}
+
+.vashq-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 9px;
+}
+
+.vashq-photo-actions {
+    min-width: 0;
+}
+
+.vashq-photo-buttons {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.vashq-photo-input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.vashq-review-modal .vashq-photo-choose {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 14px;
+
+    background: #ffffff;
+    border: 1px solid #dce7ff;
+    border-radius: 9px;
+
+    color: #2864e8;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.vashq-review-modal .vashq-photo-choose:hover {
+    background: #f4f8ff;
+    border-color: #1769ff;
+}
+
+.vashq-photo-input:focus-visible + .vashq-photo-choose {
+    outline: 2px solid rgba(23, 105, 255, 0.55);
+    outline-offset: 2px;
+}
+
+.vashq-photo-remove {
+    padding: 6px 4px;
+
+    background: none;
+    border: 0;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.vashq-photo-remove:hover {
+    color: #dc3545;
+}
+
+.vashq-photo-hint {
+    margin: 6px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
 /* Submit loading state */
 
 .vashq-review-modal .vashq-demo-submit.is-loading {
@@ -2646,6 +2714,16 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
    TESTIMONIALS - RESPONSIVE
 ========================================= */
 
+@media (max-width: 767.98px) {
+    .vashq-review-textarea {
+        font-size: 16px;
+    }
+
+    .vashq-review-textarea::placeholder {
+        font-size: 14px;
+    }
+}
+
 @media (max-width: 575.98px) {
 
     .vashq-review-controls {
@@ -2654,30 +2732,26 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
     }
 
     .vashq-review-nav {
-        width: 42px;
-        height: 42px;
-        flex-basis: 42px;
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
 
         font-size: 16px;
     }
 
     .vashq-write-review {
-        min-height: 42px;
+        min-height: 44px;
         padding: 0 18px;
 
-        font-size: 12px;
-    }
-
-    .vashq-review-date {
-        font-size: 9px;
+        font-size: 13px;
     }
 
     .vashq-review-modal .vashq-star-rating label {
-        font-size: 36px;
+        font-size: 34px;
     }
 
     .vashq-review-modal .modal-body {
-        padding: 50px 24px 28px;
+        padding: 52px 20px 28px;
     }
 }
 
@@ -3387,7 +3461,9 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
     align-items: flex-start;
     justify-content: space-between;
 
-    gap: 5px;
+    gap: 8px;
+    padding-right: 18px;
+    min-width: 0;
 }
 
 
@@ -3396,17 +3472,22 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 .vashq-stat-number {
     display: block;
 
-    font-size: clamp(65px, 8vw, 115px);
+    font-size: clamp(56px, 6.2vw, 96px);
 
     font-weight: 400;
 
     line-height: 0.95;
 
-    letter-spacing: -6px;
+    letter-spacing: -0.045em;
 
     font-variant-numeric: tabular-nums;
 
     white-space: nowrap;
+}
+
+.stat-jobs .vashq-stat-number {
+    font-size: clamp(46px, 5vw, 76px);
+    letter-spacing: -0.04em;
 }
 
 
@@ -3426,11 +3507,11 @@ body.vashq-review-open :not(.vashq-review-modal):not(.vashq-review-modal *)::aft
 /* PERCENTAGE SYMBOL */
 
 .vashq-stat-symbol {
-    font-size: 17px;
+    font-size: 16px;
 
     font-weight: 600;
 
-    padding: 8px 12px 0 0;
+    padding: 8px 6px 0 0;
 
     flex-shrink: 0;
 }
@@ -3579,17 +3660,17 @@ html.js-animate .vashq-stat-item:not(.show) {
 @media (max-width: 991px) {
 
     .vashq-why-choose .company-side {
-        padding: 65px 45px;
+        padding: 48px 36px;
 
-        border-radius: 35px;
+        border-radius: 30px;
     }
 
     .vashq-why-intro {
-        margin-bottom: 55px;
+        margin-bottom: 45px;
     }
 
     .vashq-why-title h2 {
-        font-size: 42px;
+        font-size: clamp(32px, 5vw, 42px);
     }
 
     .vashq-why-grid {
@@ -3614,15 +3695,19 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-stat-item {
-        min-height: 260px;
+        min-height: 250px;
 
-        padding: 25px 20px;
+        padding: 25px 22px;
     }
 
     .vashq-stat-number {
-        font-size: clamp(65px, 8vw, 85px);
+        font-size: clamp(56px, 7.2vw, 80px);
 
-        letter-spacing: -4px;
+        letter-spacing: -0.04em;
+    }
+
+    .stat-jobs .vashq-stat-number {
+        font-size: clamp(44px, 5.8vw, 66px);
     }
 
     .vashq-stat-bottom {
@@ -3643,36 +3728,36 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-why-choose .company-side {
-        padding: 45px 25px;
+        padding: 36px 24px;
 
-        border-radius: 28px;
+        border-radius: 24px;
     }
 
 
     /* HEADING */
 
     .vashq-why-intro {
-        gap: 15px;
+        gap: 14px;
 
-        margin-bottom: 45px;
+        margin-bottom: 36px;
     }
 
     .vashq-why-title h2 {
-        font-size: 36px;
+        font-size: clamp(28px, 7vw, 36px);
 
-        letter-spacing: -1.2px;
+        letter-spacing: -1px;
     }
 
     .vashq-why-label {
         font-size: 10px;
 
-        margin-bottom: 14px;
+        margin-bottom: 12px;
     }
 
     .vashq-why-description p {
         font-size: 14px;
 
-        line-height: 1.8;
+        line-height: 1.75;
     }
 
 
@@ -3681,13 +3766,13 @@ html.js-animate .vashq-stat-item:not(.show) {
     .vashq-why-grid {
         grid-template-columns: 1fr;
 
-        gap: 30px;
+        gap: 24px;
 
-        padding-bottom: 35px;
+        padding-bottom: 28px;
     }
 
     .vashq-why-item-heading h3 {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .vashq-why-item > p {
@@ -3704,25 +3789,29 @@ html.js-animate .vashq-stat-item:not(.show) {
 
         padding-top: 20px;
 
-        gap: 0;
+        gap: 18px;
     }
 
     .vashq-stat-item {
-        min-height: 230px;
+        min-height: 210px;
 
-        padding: 28px 25px;
+        padding: 26px 22px;
     }
 
     .vashq-stat-number {
-        font-size: 85px;
+        font-size: clamp(54px, 14vw, 76px);
 
-        letter-spacing: -4px;
+        letter-spacing: -0.04em;
+    }
+
+    .stat-jobs .vashq-stat-number {
+        font-size: clamp(42px, 11vw, 62px);
     }
 
     .vashq-stat-bottom {
-        margin-top: 25px;
+        margin-top: 22px;
 
-        gap: 20px;
+        gap: 16px;
     }
 
 }
@@ -3735,40 +3824,49 @@ html.js-animate .vashq-stat-item:not(.show) {
 @media (max-width: 400px) {
 
     .vashq-why-choose .company-side {
-        padding: 38px 20px;
+        padding: 28px 16px;
+        border-radius: 20px;
     }
 
     .vashq-why-title h2 {
-        font-size: 33px;
+        font-size: clamp(26px, 7.5vw, 31px);
     }
 
 
     /* STATISTICS */
 
     .vashq-stat-item {
-        min-height: 210px;
+        min-height: 195px;
 
-        padding: 23px 18px;
+        padding: 22px 16px;
+    }
+
+    .vashq-stat-top {
+        padding-right: 12px;
     }
 
     .vashq-stat-number {
-        font-size: 68px;
+        font-size: clamp(46px, 14vw, 62px);
 
-        letter-spacing: -3px;
+        letter-spacing: -0.03em;
+    }
+
+    .stat-jobs .vashq-stat-number {
+        font-size: clamp(36px, 11vw, 48px);
     }
 
     .vashq-stat-symbol {
         font-size: 14px;
 
-        padding-right: 8px;
+        padding: 6px 4px 0 0;
     }
 
     .vashq-stat-bottom {
-        gap: 14px;
+        gap: 12px;
     }
 
     .vashq-stat-info p {
-        font-size: 12px;
+        font-size: 12.5px;
     }
 
 }
@@ -3946,6 +4044,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     flex-direction: column;
     align-items: flex-start;
     gap: 9px;
+    min-width: 0;
 }
 
 .vashq-footer-nav-group h4 {
@@ -3957,10 +4056,13 @@ html.js-animate .vashq-stat-item:not(.show) {
 
 .vashq-footer-nav-group a,
 .vashq-footer-location {
-    color: rgba(255, 255, 255, 0.68);
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.72);
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.7;
     text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
     transition: color 0.3s ease;
 }
 
@@ -3990,10 +4092,9 @@ html.js-animate .vashq-stat-item:not(.show) {
 
 .vashq-footer-bottom p {
     margin: 0;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.58);
-    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
 }
 
 /* =========================================
@@ -4020,14 +4121,19 @@ html.js-animate .vashq-stat-item:not(.show) {
    MOBILE
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
     .vashq-small-footer {
-        padding: 32px 0 15px;
+        padding: 36px 0 80px;
     }
 
     .vashq-footer-navigation {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px 18px;
+        gap: 24px 16px;
+    }
+
+    .vashq-footer-socials a {
+        width: 40px;
+        height: 40px;
     }
 
     .vashq-footer-bottom {
@@ -4035,7 +4141,8 @@ html.js-animate .vashq-stat-item:not(.show) {
         text-align: center;
         gap: 7px;
     }
-     .vashq-footer-brand p {
+
+    .vashq-footer-brand p {
         font-size: 13px;
     }
 
@@ -4045,11 +4152,23 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .vashq-footer-nav-group a,
     .vashq-footer-location {
-        font-size: 12px;
+        font-size: 12.5px;
     }
 
     .vashq-footer-bottom p {
         font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .vashq-footer-navigation {
+        gap: 20px 12px;
+    }
+
+    .vashq-footer-nav-group a,
+    .vashq-footer-location {
+        font-size: 12px;
+        line-height: 1.6;
     }
 }
 
@@ -4087,7 +4206,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     100% {
-        transform: scale(1.8);
+        transform: scale(1.26);
         opacity: 0;
     }
 }
@@ -4163,6 +4282,102 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
 
+/* ========================================
+   VASHQ FINAL CTA SECTION
+======================================== */
+
+#final-cta {
+    padding: 40px 0 80px;
+}
+
+.vashq-final-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 70px 65px;
+    border-radius: 30px;
+    background: linear-gradient(125deg, #0b3fad 0%, #1769ff 58%, #3f84ff 100%);
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(23, 105, 255, 0.18);
+}
+
+.vashq-cta-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 660px;
+}
+
+.vashq-cta-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.vashq-cta-content h2 {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -1.2px;
+    color: #ffffff;
+}
+
+.vashq-cta-content h2 span {
+    color: #bfdbfe;
+}
+
+.vashq-cta-content p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.vashq-cta-action {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.vashq-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-width: 230px;
+    padding: 18px 28px;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #1769ff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(8, 30, 82, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.vashq-cta-primary:hover {
+    transform: translateY(-2px);
+    color: #0b3fad;
+    box-shadow: 0 16px 34px rgba(8, 30, 82, 0.32);
+}
+
+.vashq-cta-note {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+}
+
+
 
 
 
@@ -4189,7 +4404,6 @@ html.js-animate .vashq-stat-item:not(.show) {
         padding: 65px 65px;
     }
 
-    .company-side,
     .vashq-carousels-container,
     .vashq-customers-container {
         padding-left: 80px;
@@ -4203,6 +4417,18 @@ html.js-animate .vashq-stat-item:not(.show) {
     .vashq-stage {
         grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr);
         gap: 18px;
+    }
+
+    .vashq-toggle-wrapper {
+        width: 232px;
+        height: 232px;
+    }
+
+    .vashq-toggle-label,
+    .vashq-toggle-wrapper::before,
+    .vashq-toggle-wrapper::after {
+        width: 170px;
+        height: 170px;
     }
 
     .vashq-orbit-rotor {
@@ -4281,7 +4507,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-item h3 {
-        font-size: 12px;
+        font-size: 12.5px;
     }
 
     .vashq-item p {
@@ -4289,13 +4515,17 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-toggle-wrapper {
-        width: 210px;
-        height: 210px;
+        width: 204px;
+        height: 204px;
     }
 
     .vashq-toggle-label {
-        width: 155px;
-        height: 155px;
+        width: 150px;
+        height: 150px;
+    }
+
+    .vashq-status {
+        font-size: 14px;
     }
 
     .vashq-toggle-logo {
@@ -4310,8 +4540,8 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .vashq-toggle-wrapper::before,
     .vashq-toggle-wrapper::after {
-        width: 155px;
-        height: 155px;
+        width: 150px;
+        height: 150px;
     }
 
     /* WHY CHOOSE US */
@@ -4347,7 +4577,8 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .carwash-hero {
         height: auto;
-        min-height: 650px;
+        min-height: 580px;
+        padding-top: 76px;
         background-position: 60% center;
     }
 
@@ -4361,17 +4592,19 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .carwash-hero-content {
-        padding-top: 85px;
-        padding-bottom: 65px;
+        padding: 36px 24px 72px;
     }
 
     .carwash-hero h1 {
-        font-size: clamp(38px, 5.5vw, 48px);
+        font-size: clamp(32px, 5.2vw, 46px);
+        letter-spacing: -1px;
+        line-height: 1.18;
     }
 
     .carwash-hero-text > p {
         max-width: 650px;
         font-size: 15px;
+        line-height: 1.75;
     }
 
     .carwash-hero-bottom {
@@ -4460,21 +4693,26 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-item h3 {
-        font-size: 11px;
+        font-size: 12px;
+        line-height: 1.4;
     }
 
     .vashq-item p {
-        font-size: 9px;
+        font-size: 10px;
     }
 
     .vashq-toggle-wrapper {
-        width: 180px;
-        height: 180px;
+        width: 176px;
+        height: 176px;
     }
 
     .vashq-toggle-label {
-        width: 140px;
-        height: 140px;
+        width: 132px;
+        height: 132px;
+    }
+
+    .vashq-status {
+        font-size: 13px;
     }
 
     .vashq-toggle-logo {
@@ -4489,8 +4727,8 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .vashq-toggle-wrapper::before,
     .vashq-toggle-wrapper::after {
-        width: 140px;
-        height: 140px;
+        width: 132px;
+        height: 132px;
     }
 
     .vashq-orbit-rotor {
@@ -4506,8 +4744,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     /* CAROUSELS AND CUSTOMERS */
 
     .vashq-carousels-container,
-    .vashq-customers-container,
-    .company-side {
+    .vashq-customers-container {
         padding: 45px 35px;
         border-radius: 30px;
     }
@@ -4576,6 +4813,13 @@ html.js-animate .vashq-stat-item:not(.show) {
         row-gap: 38px;
     }
 
+    .vashq-why-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+        max-width: 460px;
+    }
+
     .vashq-why-item-heading {
         grid-template-columns: auto 30px minmax(0, 1fr);
         column-gap: 8px;
@@ -4626,21 +4870,35 @@ html.js-animate .vashq-stat-item:not(.show) {
     /* HERO */
 
     .carwash-hero {
-        min-height: 620px;
+        height: auto;
+        min-height: 500px;
+        padding-top: 72px;
         background-position: 62% center;
     }
 
+    .carwash-hero::after {
+        height: 120px;
+    }
+
     .carwash-hero-content {
-        padding: 80px 25px 55px;
+        padding: 28px 20px 64px;
     }
 
     .carwash-hero h1 {
-        font-size: clamp(36px, 6vw, 44px);
+        font-size: clamp(24px, 6.8vw, 38px);
+        letter-spacing: -0.6px;
+        line-height: 1.22;
     }
 
     .carwash-hero-text > p {
+        margin-top: 18px;
+        margin-bottom: 24px;
         font-size: 14px;
-        line-height: 1.8;
+        line-height: 1.72;
+    }
+
+    .carwash-btn {
+        font-size: 15px;
     }
 
     .carwash-hero-bottom {
@@ -4759,31 +5017,31 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-toggle-wrapper {
-        width: 190px;
-        height: 190px;
-        margin-bottom: 18px;
+        width: 176px;
+        height: 176px;
+        margin-bottom: 4px;
     }
 
     .vashq-toggle-label {
-        width: 140px;
-        height: 140px;
+        width: 138px;
+        height: 138px;
     }
 
     .vashq-toggle-wrapper::before,
     .vashq-toggle-wrapper::after {
-        width: 140px;
-        height: 140px;
+        width: 138px;
+        height: 138px;
     }
 
     .vashq-status {
-        font-size: 14px;
+        font-size: 13.5px;
     }
 
     .vashq-list {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-content: start;
-        gap: 12px;
+        gap: 10px;
         height: auto;
     }
 
@@ -4803,15 +5061,21 @@ html.js-animate .vashq-stat-item:not(.show) {
     .vashq-list-left .vashq-item,
     .vashq-list-right .vashq-item {
         justify-content: flex-start;
-        align-items: flex-start;
-        gap: 8px;
-        min-height: 105px;
-        padding: 12px 10px;
+        align-items: center;
+        gap: 10px;
+        min-height: 0;
+        height: 100%;
+        padding: 14px 12px;
         text-align: left;
         border: 1px solid #E5E7EB;
         border-radius: 12px;
         background: #FFFFFF;
         box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+    }
+
+    .vashq-list-left .vashq-item {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
     }
 
     .vashq-section[data-state="true"] .vashq-list-left .vashq-item,
@@ -4820,11 +5084,11 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-item-icon {
-        flex-basis: 30px;
-        width: 30px;
-        height: 30px;
-        margin-top: 2px;
-        font-size: 11px;
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        margin-top: 0;
+        font-size: 12px;
         box-shadow: none;
     }
 
@@ -4834,13 +5098,14 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-item h3 {
-        font-size: 11px;
-        line-height: 1.5;
+        font-size: 13px;
+        line-height: 1.4;
+        overflow-wrap: break-word;
     }
 
     .vashq-item p {
-        font-size: 10px;
-        line-height: 1.55;
+        font-size: 11px;
+        line-height: 1.5;
     }
 
     /* TESTIMONIALS */
@@ -4867,11 +5132,6 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     /* WHY CHOOSE US */
 
-    .company-side {
-        padding: 40px 25px;
-        border-radius: 28px;
-    }
-
     .vashq-why-heading {
         margin-bottom: 40px;
     }
@@ -4892,16 +5152,24 @@ html.js-animate .vashq-stat-item:not(.show) {
     /* FINAL CTA */
 
     .vashq-final-cta {
-        gap: 25px;
-        padding: 40px 30px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding: 36px 26px;
+        border-radius: 24px;
     }
 
     .vashq-cta-content h2 {
-        font-size: 30px;
+        font-size: clamp(26px, 4.5vw, 32px);
     }
 
     .vashq-cta-content p {
         font-size: 14px;
+    }
+
+    .vashq-cta-action {
+        width: 100%;
+        align-items: flex-start;
     }
 
     .vashq-cta-primary {
@@ -4928,12 +5196,13 @@ html.js-animate .vashq-stat-item:not(.show) {
     /* HERO */
 
     .carwash-hero {
-        min-height: 620px;
+        min-height: 460px;
+        padding-top: 66px;
         background-position: 65% center;
     }
 
     .carwash-hero::after {
-        height: 110px;
+        height: 100px;
     }
 
     .carwash-hero-overlay {
@@ -4941,7 +5210,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .carwash-hero-content {
-        padding: 75px 20px 45px;
+        padding: 24px 18px 56px;
     }
 
     .carwash-hero-badge {
@@ -4952,19 +5221,20 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .carwash-hero h1 {
-        font-size: clamp(32px, 9vw, 42px);
-        letter-spacing: -1.2px;
-        line-height: 1.2;
+        font-size: clamp(22px, 6.5vw, 32px);
+        letter-spacing: -0.4px;
+        line-height: 1.24;
     }
 
     .carwash-hero-text > p {
-        margin-top: 18px;
-        margin-bottom: 25px;
-        font-size: 13px;
-        line-height: 1.8;
+        margin-top: 16px;
+        margin-bottom: 22px;
+        font-size: 13.5px;
+        line-height: 1.7;
     }
 
     .carwash-hero-buttons {
+        width: 100%;
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
@@ -4972,7 +5242,7 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .carwash-btn {
         width: 100%;
-        min-height: 49px;
+        min-height: 48px;
         padding: 13px 18px;
         font-size: 15px;
     }
@@ -5001,12 +5271,17 @@ html.js-animate .vashq-stat-item:not(.show) {
     /* SMART WASH */
 
     .smart-wash-section {
-        padding: 15px;
+        padding: 12px;
     }
 
     .smart-wash-container {
         padding: 25px 20px;
         border-radius: 22px;
+    }
+
+    .smart-wash-container > .row {
+        --bs-gutter-x: 1.5rem;
+        --bs-gutter-y: 1.5rem;
     }
 
     .smart-wash-label {
@@ -5053,8 +5328,14 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .smart-wash-btn {
         width: 100%;
-        padding: 14px 18px;
-        font-size: 13px;
+        min-height: 48px;
+        padding: 13px 18px;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .smart-wash-btn span {
+        line-height: 1;
     }
 
     .smart-wash-image-wrapper {
@@ -5185,16 +5466,27 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-comparison-container {
-        padding: 35px 14px;
+        padding: 35px 16px;
         border-radius: 20px;
     }
 
+    .vashq-comparison-container > .row {
+        --bs-gutter-x: 1rem;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .vashq-comparison-container > .row > [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
     .vashq-intro {
-        margin-bottom: 30px;
+        margin-bottom: 28px;
     }
 
     .vashq-intro h2 {
-        font-size: 28px;
+        font-size: clamp(24px, 7vw, 30px);
         letter-spacing: -0.8px;
     }
 
@@ -5203,23 +5495,28 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-stage {
-        gap: 22px;
+        gap: 18px;
     }
 
     .vashq-toggle-wrapper {
-        width: 175px;
-        height: 175px;
+        width: 168px;
+        height: 168px;
+        margin-bottom: 0;
     }
 
     .vashq-toggle-label {
-        width: 130px;
-        height: 130px;
+        width: 132px;
+        height: 132px;
     }
 
     .vashq-toggle-wrapper::before,
     .vashq-toggle-wrapper::after {
-        width: 130px;
-        height: 130px;
+        width: 132px;
+        height: 132px;
+    }
+
+    .vashq-status {
+        font-size: 13px;
     }
 
     .vashq-toggle-logo {
@@ -5233,44 +5530,43 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-toggle-subtitle {
-        font-size: 8px;
+        font-size: 9px;
     }
 
     .vashq-list {
-        gap: 9px;
+        gap: 8px;
     }
 
     .vashq-list-left .vashq-item,
     .vashq-list-right .vashq-item {
-        gap: 6px;
-        min-height: 100px;
-        padding: 10px 7px;
-        border-radius: 9px;
+        gap: 8px;
+        min-height: 0;
+        padding: 12px 10px;
+        border-radius: 10px;
     }
 
     .vashq-item-icon {
-        flex-basis: 26px;
-        width: 26px;
-        height: 26px;
-        font-size: 10px;
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
     }
 
     .vashq-item h3 {
-        font-size: 10px;
-        line-height: 1.45;
+        font-size: 12px;
+        line-height: 1.38;
     }
 
     .vashq-item p {
-        font-size: 9px;
-        line-height: 1.5;
+        font-size: 11px;
+        line-height: 1.45;
     }
 
     /* CAROUSELS AND CUSTOMERS */
 
     .vashq-carousels-container,
-    .vashq-customers-container,
-    .company-side {
-        padding: 30px 18px;
+    .vashq-customers-container {
+        padding: 28px 16px;
         border-radius: 20px;
     }
 
@@ -5300,30 +5596,44 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-review-card {
-        width: 270px;
-        flex-basis: 270px;
-        min-height: 290px;
-        padding: 20px;
+        width: min(290px, calc(100vw - 44px));
+        flex-basis: min(290px, calc(100vw - 44px));
+        min-height: 240px;
+        padding: 18px;
         border-radius: 16px;
     }
 
+    .vashq-review-top {
+        margin-bottom: 12px;
+    }
+
+    .vashq-review-quote {
+        height: 34px;
+        font-size: 52px;
+    }
+
     .vashq-review-text {
-        font-size: 12px;
-        line-height: 1.8;
+        font-size: 12.5px;
+        line-height: 1.65;
+        margin-bottom: 16px;
+    }
+
+    .vashq-review-author {
+        padding-top: 14px;
     }
 
     .vashq-review-author-info h3 {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .vashq-review-author-info p {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .vashq-review-avatar {
-        width: 40px;
-        height: 40px;
-        flex-basis: 40px;
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
     }
 
     .vashq-testimonial-group {
@@ -5411,10 +5721,6 @@ html.js-animate .vashq-stat-item:not(.show) {
         padding: 45px 0;
     }
 
-    .company-side {
-        padding: 30px 18px;
-    }
-
     .vashq-why-heading {
         margin-bottom: 32px;
     }
@@ -5431,6 +5737,10 @@ html.js-animate .vashq-stat-item:not(.show) {
     .vashq-why-grid {
         grid-template-columns: 1fr;
         row-gap: 25px;
+    }
+
+    .vashq-why-item:last-child:nth-child(odd) {
+        max-width: none;
     }
 
     .vashq-why-item {
@@ -5516,23 +5826,24 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-cta-label {
-        margin-bottom: 15px;
-        font-size: 28px;
+        margin-bottom: 12px;
+        font-size: 11px;
     }
 
     .vashq-cta-content h2 {
-        font-size: 28px;
+        font-size: clamp(24px, 6.8vw, 28px);
         line-height: 1.2;
         letter-spacing: -0.8px;
         margin-bottom: 14px;
     }
 
     .vashq-cta-content p {
-        font-size: 13px;
+        font-size: 13.5px;
     }
 
     .vashq-cta-action {
         width: 100%;
+        align-items: center;
     }
 
     .vashq-cta-primary {
@@ -5543,7 +5854,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-cta-note {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     /* FOOTER */
@@ -5559,12 +5870,12 @@ html.js-animate .vashq-stat-item:not(.show) {
         margin-bottom: 35px;
     }
 
-    .vashq-footer-logo {
+    .vashq-footer .vashq-footer-logo {
         width: 90px;
         height: 90px;
     }
 
-    .vashq-footer-logo img {
+    .vashq-footer .vashq-footer-logo img {
         width: auto;
         max-width: 150px;
         height: 65px;
@@ -5598,7 +5909,7 @@ html.js-animate .vashq-stat-item:not(.show) {
         font-size: 12px;
     }
 
-    .vashq-footer-main {
+    .vashq-footer .vashq-footer-main {
         padding: 0 5px 25px;
         gap: 28px;
     }
@@ -5633,14 +5944,14 @@ html.js-animate .vashq-stat-item:not(.show) {
         margin-bottom: 9px;
     }
 
-    .vashq-footer-bottom {
+    .vashq-footer .vashq-footer-bottom {
         flex-direction: column;
         gap: 15px;
         padding: 18px 5px 0;
         text-align: center;
     }
 
-    .vashq-footer-bottom p {
+    .vashq-footer .vashq-footer-bottom p {
         font-size: 11px;
     }
 
@@ -5664,20 +5975,24 @@ html.js-animate .vashq-stat-item:not(.show) {
 @media (max-width: 380px) {
 
     .carwash-hero {
-        min-height: 600px;
+        min-height: 430px;
     }
 
     .carwash-hero-content {
-        padding-left: 15px;
-        padding-right: 15px;
+        padding: 20px 15px 48px;
     }
 
     .carwash-hero h1 {
-        font-size: 31px;
+        font-size: clamp(21px, 6.4vw, 25px);
+        letter-spacing: -0.3px;
+    }
+
+    .smart-wash-section {
+        padding: 8px;
     }
 
     .smart-wash-container {
-        padding: 23px 15px;
+        padding: 23px 16px;
     }
 
     .smart-wash-content h2 {
@@ -5689,7 +6004,7 @@ html.js-animate .vashq-stat-item:not(.show) {
     }
 
     .vashq-comparison-container {
-        padding: 30px 10px;
+        padding: 28px 14px;
     }
 
     .vashq-list {
@@ -5698,24 +6013,37 @@ html.js-animate .vashq-stat-item:not(.show) {
 
     .vashq-list-left .vashq-item,
     .vashq-list-right .vashq-item {
-        gap: 5px;
-        min-height: 100px;
-        padding: 9px 5px;
+        gap: 7px;
+        min-height: 0;
+        padding: 10px 8px;
     }
 
     .vashq-item-icon {
-        flex-basis: 23px;
-        width: 23px;
-        height: 23px;
-        font-size: 9px;
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
     }
 
     .vashq-item h3 {
-        font-size: 9px;
+        font-size: 11.5px;
+        line-height: 1.35;
     }
 
     .vashq-item p {
-        font-size: 8px;
+        font-size: 10.5px;
+    }
+
+    .vashq-business-gallery {
+        grid-template-rows: repeat(5, 220px);
+    }
+
+    .vashq-business-overlay {
+        padding: 16px;
+    }
+
+    .vashq-business-overlay h3 {
+        font-size: 18px;
     }
 
     .vashq-team-grid {

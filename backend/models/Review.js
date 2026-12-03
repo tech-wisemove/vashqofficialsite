@@ -18,8 +18,8 @@ const reviewSchema = new mongoose.Schema(
 
         companyName: {
             type: String,
-            trim: true,
-            default: ""
+            required: true,
+            trim: true
         },
 
         profileImage: {
@@ -32,7 +32,11 @@ const reviewSchema = new mongoose.Schema(
             type: Number,
             required: true,
             min: 1,
-            max: 5
+            max: 5,
+            validate: {
+                validator: Number.isInteger,
+                message: "Rating must be an integer between 1 and 5."
+            }
         },
 
         message: {

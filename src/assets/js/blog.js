@@ -5629,6 +5629,11 @@ function switchBlog(blogId) {
   // Save new blog opening time.
 
   saveBlogOpeningTime(activeBlog.id);
+
+  // On mobile/tablet stacked layout, scroll up to the selected article
+  if (window.innerWidth <= 991 && vebCenter) {
+    vebCenter.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 /* ==========================================

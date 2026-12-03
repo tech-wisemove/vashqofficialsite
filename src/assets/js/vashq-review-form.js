@@ -2,15 +2,16 @@
    VASHQ "WRITE A REVIEW" MODAL
 
    Validation, submission and error handling.
-   The profile photo is intentionally not part
-   of this form: the backend has no upload or
-   file storage, so profileImage is sent empty
-   and the testimonial card shows initials.
+   The profile photo is optional. Without one,
+   the testimonial card shows the customer's
+   initials. A review with a photo is sent as
+   multipart/form-data, otherwise as JSON.
 ========================================= */
 
 import {
     REVIEW_ADDED_EVENT,
     ReviewApiError,
+    getInitials,
     submitReview
 } from "./vashq-review-api.js";
 
@@ -19,6 +20,10 @@ import {
 const MODAL_OPEN_CLASS = "vashq-review-open";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+const PHOTO_MAX_BYTES = 2 * 1024 * 1024;
 
 const LIMITS = {
     nameMin: 2,
@@ -66,6 +71,7 @@ function init() {
     const errorElements = {
         name: document.getElementById("reviewNameError"),
         email: document.getElementById("reviewEmailError"),
+        company: document.getElementById("reviewCompanyError"),
         rating: document.getElementById("reviewRatingError"),
         message: document.getElementById("reviewMessageError")
     };
@@ -76,6 +82,117 @@ function init() {
     const defaultLabel = submitLabel.textContent;
 
     let isSubmitting = false;
+
+
+    /* ---------- optional profile photo ---------- */
+
+    const photoInput = document.getElementById("reviewPhoto");
+    const photoPreview = document.getElementById("reviewPhotoPreview");
+    const photoRemove = document.getElementById("reviewPhotoRemove");
+    const photoLabel = document.getElementById("reviewPhotoLabel");
+    const photoError = document.getElementById("reviewPhotoError");
+
+    let photoFile = null;
+    let photoUrl = "";
+
+    // Shows the chosen photo, or the initials of the typed name
+    function renderPhotoPreview() {
+
+        photoPreview.replaceChildren();
+
+        if (photoUrl) {
+
+            const image = document.createElement("img");
+
+            image.alt = "";
+            image.src = photoUrl;
+
+            photoPreview.appendChild(image);
+
+            return;
+        }
+
+        photoPreview.textContent = getInitials(nameInput.value);
+    }
+
+    function showPhotoError(message) {
+
+        photoError.textContent = message;
+        photoError.hidden = !message;
+    }
+
+    function clearPhoto() {
+
+        if (photoUrl) {
+            URL.revokeObjectURL(photoUrl);
+        }
+
+        photoFile = null;
+        photoUrl = "";
+
+        photoInput.value = "";
+        photoRemove.hidden = true;
+        photoLabel.textContent = "Choose photo";
+
+        renderPhotoPreview();
+    }
+
+    photoInput.addEventListener("change", function () {
+
+        const file = photoInput.files && photoInput.files[0];
+
+        if (!file) {
+            clearPhoto();
+            return;
+        }
+
+        if (PHOTO_TYPES.indexOf(file.type) === -1) {
+
+            clearPhoto();
+            showPhotoError("Please choose a JPG, PNG or WebP image.");
+
+            return;
+        }
+
+        if (file.size > PHOTO_MAX_BYTES) {
+
+            clearPhoto();
+            showPhotoError("The image must be 2 MB or smaller.");
+
+            return;
+        }
+
+        showPhotoError("");
+
+        if (photoUrl) {
+            URL.revokeObjectURL(photoUrl);
+        }
+
+        photoFile = file;
+        photoUrl = URL.createObjectURL(file);
+
+        photoRemove.hidden = false;
+        photoLabel.textContent = "Change photo";
+
+        renderPhotoPreview();
+    });
+
+    photoRemove.addEventListener("click", function () {
+
+        showPhotoError("");
+        clearPhoto();
+        photoInput.focus();
+    });
+
+    // Initials follow the name while no photo is chosen
+    nameInput.addEventListener("input", function () {
+
+        if (!photoUrl) {
+            renderPhotoPreview();
+        }
+    });
+
+    renderPhotoPreview();
 
 
     /* ---------- value helpers ---------- */
@@ -124,6 +241,10 @@ function init() {
 
         if (key === "email") {
             return emailInput;
+        }
+
+        if (key === "company") {
+            return companyInput;
         }
 
         if (key === "message") {
@@ -208,6 +329,17 @@ function init() {
             }
         }
 
+        if (key === "company") {
+
+            if (!values.companyName) {
+                return "Please enter your company name.";
+            }
+
+            if (values.companyName.length > LIMITS.companyMax) {
+                return "Your company name must be 80 characters or fewer.";
+            }
+        }
+
         if (key === "email") {
 
             if (!values.email) {
@@ -253,7 +385,7 @@ function init() {
 
         let firstInvalid = null;
 
-        ["name", "email", "rating", "message"].forEach(function (key) {
+        ["name", "email", "company", "rating", "message"].forEach(function (key) {
 
             const message = validateField(key, values);
 
@@ -320,6 +452,7 @@ function init() {
 
     bindLiveValidation("name", nameInput, "input");
     bindLiveValidation("email", emailInput, "input");
+    bindLiveValidation("company", companyInput, "input");
     bindLiveValidation("message", messageInput, "input");
 
     ratingInputs.forEach(function (input) {
@@ -386,6 +519,9 @@ function init() {
 
         form.reset();
 
+        clearPhoto();
+        showPhotoError("");
+
         clearAllErrors();
         updateCounter();
         setSubmitting(false);
@@ -434,7 +570,7 @@ function init() {
                 profileImage: "",
                 rating: values.rating,
                 message: values.message
-            });
+            }, photoFile);
 
             // Shown immediately, without reloading the page
             document.dispatchEvent(

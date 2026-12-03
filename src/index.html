@@ -139,30 +139,13 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <!-- Inter & Michroma Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Michroma&family=Xmind:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================
@@ -464,10 +447,6 @@
           <a href="features.html" class="nav-link">Features</a>
         </li>
 
-        <!-- <li class="nav-item">
-          <a href="what-we-do.html" class="nav-link">What We Do</a>
-        </li> -->
-
         <li class="nav-item">
           <a href="blog.html" class="nav-link">Blogs</a>
         </li>
@@ -521,10 +500,6 @@
         <li class="nav-item">
           <a href="features.html" class="nav-link">Features</a>
         </li>
-
-        <!-- <li class="nav-item">
-          <a href="what-we-do.html" class="nav-link">What We Do</a>
-        </li> -->
 
         <li class="nav-item">
           <a href="blog.html" class="nav-link">Blogs</a>
@@ -1491,16 +1466,6 @@
 
         </div>
 
-
-        <!-- Bottom Button -->
-        <!-- <div class="text-center mt-8 vashq-target-button">
-
-          <a href="what-we-do.html" class="btn btn-outline-primary">
-            Explore What We Do
-            <span class="ms-2">→</span>
-          </a>
-
-        </div> -->
 
       </div>
     </div>
@@ -2524,17 +2489,60 @@
               <!-- Company -->
               <div class="vashq-demo-field">
 
-                <label for="reviewCompany">
-                  Company Name
-                  <span class="vashq-optional-label">(optional)</span>
-                </label>
+                <label for="reviewCompany">Company Name</label>
 
                 <div class="vashq-demo-input-wrap">
                   <i class="bi bi-building" aria-hidden="true"></i>
 
                   <input id="reviewCompany" name="companyName" type="text" placeholder="Enter your company name"
-                    maxlength="80" autocomplete="organization">
+                    maxlength="80" autocomplete="organization" required aria-describedby="reviewCompanyError">
                 </div>
+
+                <p class="vashq-field-error" id="reviewCompanyError" role="alert" hidden></p>
+
+              </div>
+
+
+              <!-- Profile Photo (optional) -->
+              <div class="vashq-demo-field vashq-photo-field">
+
+                <label for="reviewPhoto">
+                  Profile Photo
+                  <span class="vashq-optional-label">(optional)</span>
+                </label>
+
+                <div class="vashq-photo-row">
+
+                  <!-- Shows your initials until a photo is chosen -->
+                  <div class="vashq-photo-preview" id="reviewPhotoPreview" aria-hidden="true">?</div>
+
+                  <div class="vashq-photo-actions">
+
+                    <div class="vashq-photo-buttons">
+
+                      <input type="file" id="reviewPhoto" name="profileImage" class="vashq-photo-input"
+                        accept="image/jpeg,image/png,image/webp" aria-describedby="reviewPhotoHint reviewPhotoError">
+
+                      <label for="reviewPhoto" class="vashq-photo-choose">
+                        <i class="bi bi-image" aria-hidden="true"></i>
+                        <span id="reviewPhotoLabel">Choose photo</span>
+                      </label>
+
+                      <button type="button" class="vashq-photo-remove" id="reviewPhotoRemove" hidden>
+                        Remove
+                      </button>
+
+                    </div>
+
+                    <p class="vashq-photo-hint" id="reviewPhotoHint">
+                      JPG, PNG or WebP, up to 2 MB. Without a photo your initials are shown.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <p class="vashq-field-error" id="reviewPhotoError" role="alert" hidden></p>
 
               </div>
 
@@ -2660,7 +2668,6 @@
   <script src="./assets/js/why-choose.js" type="module"></script>
   <script src="./assets/js/index-video.js" type="module"></script>
   <script src="./assets/js/pageload.js" type="module"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

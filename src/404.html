@@ -36,13 +36,14 @@
             background: #ffffff;
             color: var(--text);
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* BACKGROUND */
 
         .v404-page {
             min-height: 100vh;
+            min-height: 100svh;
             position: relative;
             display: flex;
             flex-direction: column;
@@ -195,10 +196,10 @@
 
         .v404-number {
             font-family: 'Outfit', sans-serif;
-            font-size: clamp(90px, 17vw, 175px);
+            font-size: clamp(78px, 17vw, 175px);
             font-weight: 800;
             line-height: 0.95;
-            letter-spacing: -12px;
+            letter-spacing: clamp(-12px, -1.6vw, -4px);
             background: linear-gradient(
                 135deg,
                 #0b3d91 5%,
@@ -338,7 +339,8 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 15px 25px;
+            min-height: 46px;
+            padding: 14px 25px;
             border-radius: 50px;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
@@ -404,7 +406,7 @@
         @media (max-width: 600px) {
 
             .v404-navbar {
-                padding: 22px 20px;
+                padding: 20px 18px;
             }
 
             .v404-logo {
@@ -417,38 +419,54 @@
             }
 
             .v404-main {
-                padding: 20px 18px 45px;
+                padding: 14px 16px 36px;
             }
 
             .v404-number {
-                letter-spacing: -6px;
+                letter-spacing: -4px;
             }
 
             .v404-image-area {
-                height: 190px;
-                max-width: 300px;
+                height: clamp(150px, 28vh, 190px);
+                max-width: 280px;
             }
 
             .v404-image-circle {
-                width: 175px;
-                height: 175px;
+                width: 165px;
+                height: 165px;
             }
 
             .v404-title {
-                font-size: 28px;
+                font-size: clamp(23px, 7vw, 28px);
             }
 
             .v404-description {
-                font-size: 13px;
+                font-size: 13.5px;
+                line-height: 1.7;
             }
 
             .v404-actions {
                 gap: 10px;
+                margin-top: 24px;
             }
 
             .v404-btn {
-                padding: 14px 20px;
-                font-size: 12px;
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .v404-actions {
+                flex-direction: column;
+                align-items: stretch;
+                max-width: 260px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .v404-btn {
+                width: 100%;
             }
         }
 

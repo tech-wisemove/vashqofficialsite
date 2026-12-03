@@ -16,7 +16,6 @@ import {
     REVIEW_ADDED_EVENT,
     REVIEWS_RENDERED_EVENT,
     fetchReviews,
-    formatDate,
     getInitials,
     normalizeName,
     safeImageUrl
@@ -183,21 +182,6 @@ function init() {
 
         if (company) {
             info.appendChild(createElement("p", "", company));
-        }
-
-        const dateLabel = formatDate(review.createdAt);
-
-        if (dateLabel) {
-
-            const time = createElement(
-                "time",
-                "vashq-review-date",
-                dateLabel
-            );
-
-            time.dateTime = new Date(review.createdAt).toISOString();
-
-            info.appendChild(time);
         }
 
         author.appendChild(createAvatar(name, review.profileImage));

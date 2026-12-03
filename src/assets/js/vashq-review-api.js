@@ -146,16 +146,42 @@ export async function fetchReviews() {
    Resolves with the created review.
 ========================================= */
 
-export async function submitReview(payload) {
+export async function submitReview(payload, imageFile) {
 
-    const result = await request({
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-    });
+    let options;
+
+    if (imageFile) {
+
+        // With a profile photo: multipart (the browser sets the boundary)
+        const data = new FormData();
+
+        data.append("name", payload.name);
+        data.append("email", payload.email);
+        data.append("companyName", payload.companyName || "");
+        data.append("rating", String(payload.rating));
+        data.append("message", payload.message);
+        data.append("profileImage", imageFile);
+
+        options = {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: data
+        };
+
+    } else {
+
+        // Without a photo: the original JSON request
+        options = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+        };
+    }
+
+    const result = await request(options);
 
     if (result.response.status !== 201) {
         throw toApiError(result.response, result.data);
@@ -184,9 +210,17 @@ export function getInitials(name, maxLetters) {
         return "?";
     }
 
-    const letters = words.map(function (word) {
-        return Array.from(word)[0];
-    });
+    // First letter or digit of each word ("(Arun)" -> A)
+    const letters = words
+        .map(function (word) {
+            const match = word.match(/[\p{L}\p{N}]/u);
+            return match ? match[0] : "";
+        })
+        .filter(Boolean);
+
+    if (!letters.length) {
+        return "?";
+    }
 
     let picked = letters;
 
@@ -195,23 +229,6 @@ export function getInitials(name, maxLetters) {
     }
 
     return picked.slice(0, limit).join("").toUpperCase();
-}
-
-
-/* "2026-12-03T..." -> "Dec 2026" */
-
-export function formatDate(value) {
-
-    const date = new Date(value);
-
-    if (!value || Number.isNaN(date.getTime())) {
-        return "";
-    }
-
-    return new Intl.DateTimeFormat("en-IN", {
-        month: "short",
-        year: "numeric"
-    }).format(date);
 }
 
 
@@ -227,7 +244,12 @@ export function safeImageUrl(value) {
 
     try {
 
-        const url = new URL(raw, window.location.href);
+        // Uploaded photos are stored by the API and served from it
+        const base = raw.startsWith("/uploads/")
+            ? API_BASE_URL + "/"
+            : window.location.href;
+
+        const url = new URL(raw, base);
 
         if (url.protocol !== "http:" && url.protocol !== "https:") {
             return "";
