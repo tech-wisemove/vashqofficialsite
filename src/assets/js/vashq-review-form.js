@@ -8,6 +8,8 @@
    multipart/form-data, otherwise as JSON.
 ========================================= */
 
+import { Modal } from "bootstrap";
+
 import {
     REVIEW_ADDED_EVENT,
     ReviewApiError,
@@ -18,6 +20,53 @@ import {
 
 // Added to <body> while the review modal is open
 const MODAL_OPEN_CLASS = "vashq-review-open";
+
+// The form only exists on the dedicated link: /?review=1
+const REVIEW_PARAM = "review";
+
+// How long the Thank You message stays before going home
+const REDIRECT_DELAY_MS = 4000;
+
+// Session-only marker (cleared when the tab closes). It is set only
+// after the API accepted a review, never after a failed attempt, and
+// it only stops this browser session from being shown the form again.
+// The backend still rejects a duplicate email on its own.
+const SUBMITTED_KEY = "vashq:review-submitted";
+
+function hasSubmittedThisSession() {
+
+    try {
+        return window.sessionStorage.getItem(SUBMITTED_KEY) === "1";
+    } catch (error) {
+        return false;
+    }
+}
+
+function markSubmittedThisSession() {
+
+    try {
+        window.sessionStorage.setItem(SUBMITTED_KEY, "1");
+    } catch (error) {
+        // Storage blocked: the URL cleanup and backend check still apply
+    }
+}
+
+
+function isReviewMode() {
+
+    return new URLSearchParams(window.location.search)
+        .get(REVIEW_PARAM) === "1";
+}
+
+// The current address without the review parameter
+function getHomeUrl() {
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.delete(REVIEW_PARAM);
+
+    return url.href;
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -40,6 +89,12 @@ function init() {
     const form = document.getElementById("reviewForm");
 
     if (!modal || !form) {
+        return;
+    }
+
+    // Normal visit: the review form does not exist on the page
+    if (!isReviewMode()) {
+        modal.remove();
         return;
     }
 
@@ -82,6 +137,10 @@ function init() {
     const defaultLabel = submitLabel.textContent;
 
     let isSubmitting = false;
+
+    // Set only after the API accepts the review. Stops the form
+    // from being shown again on this page.
+    let reviewSubmitted = false;
 
 
     /* ---------- optional profile photo ---------- */
@@ -503,19 +562,65 @@ function init() {
         formView.hidden = false;
     }
 
+    const closeButton = modal.querySelector(".vashq-demo-close");
+    const homeLink = document.getElementById("reviewHomeLink");
+
+    let redirectTimer = 0;
+
+    function goHome() {
+
+        clearTimeout(redirectTimer);
+
+        // Replaces the current history entry, so Back cannot
+        // return to the submitted review form
+        window.location.replace(getHomeUrl());
+    }
+
+    if (homeLink) {
+        homeLink.href = getHomeUrl();
+
+        // A normal link click would push a new entry and leave
+        // the review URL behind it
+        homeLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            goHome();
+        });
+    }
+
     function showSuccessView() {
+
+        reviewSubmitted = true;
+
+        // Drop ?review=1 from this history entry before the user
+        // can press Back. Earlier pages are left untouched.
+        window.history.replaceState(null, "", getHomeUrl());
 
         formView.hidden = true;
         successView.hidden = false;
 
-        const done = successView.querySelector("button");
+        // The Thank You message cannot be dismissed, the page
+        // goes back to the normal homepage by itself
+        if (closeButton) {
+            closeButton.hidden = true;
+        }
+
+        const done = successView.querySelector("a, button");
 
         if (done) {
             done.focus();
         }
+
+        // Only reached after a successful submission
+        clearTimeout(redirectTimer);
+
+        redirectTimer = setTimeout(goHome, REDIRECT_DELAY_MS);
     }
 
     function resetForm() {
+
+        if (reviewSubmitted) {
+            return;
+        }
 
         form.reset();
 
@@ -588,7 +693,8 @@ function init() {
                 })
             );
 
-            setSubmitting(false);
+            // Leave isSubmitting true so a second submit cannot start
+            markSubmittedThisSession();
             showSuccessView();
 
         } catch (error) {
@@ -623,7 +729,11 @@ function init() {
         // and vashq-marquee.js) while the review modal is open
         document.body.classList.add(MODAL_OPEN_CLASS);
 
-        // A finished review starts again with an empty form
+        // A finished review must not come back as an empty form
+        if (reviewSubmitted) {
+            return;
+        }
+
         if (!successView.hidden) {
             resetForm();
         }
@@ -633,6 +743,9 @@ function init() {
 
         // Background animations resume
         document.body.classList.remove(MODAL_OPEN_CLASS);
+
+        // Closed without a review: show the normal homepage URL
+        window.history.replaceState(null, "", getHomeUrl());
     });
 
     modal.addEventListener("shown.bs.modal", function () {
@@ -643,6 +756,48 @@ function init() {
     });
 
     updateCounter();
+
+
+    /* ---------- already reviewed in this session ---------- */
+
+    // Opening /?review=1 again (refresh, pasted link, Back/Forward)
+    // shows the confirmation instead of an empty form
+    if (hasSubmittedThisSession()) {
+        showSuccessView();
+    }
+
+
+    /* ---------- open the form for the dedicated link ---------- */
+
+    // "static": a click outside the form never discards what was typed
+    Modal.getOrCreateInstance(modal, {
+        backdrop: "static",
+        keyboard: false
+    }).show();
+
+
+    // Mobile browsers can restore this page from the back-forward
+    // cache. After a successful submit the URL no longer has
+    // review=1, so the form must not come back with it.
+    window.addEventListener("pageshow", function (event) {
+
+        if (!event.persisted || isReviewMode()) {
+            return;
+        }
+
+        clearTimeout(redirectTimer);
+
+        document.body.classList.remove(MODAL_OPEN_CLASS);
+        document.body.classList.remove("modal-open");
+        document.body.style.removeProperty("overflow");
+        document.body.style.removeProperty("padding-right");
+
+        document.querySelectorAll(".modal-backdrop").forEach(function (node) {
+            node.remove();
+        });
+
+        modal.remove();
+    });
 }
 
 

@@ -1652,6 +1652,19 @@
         </div>
 
 
+        <!-- Marquee with side arrows -->
+        <div class="vashq-testimonial-stage">
+
+        <button type="button" class="vashq-review-nav vashq-review-nav--prev" id="vashqReviewPrev"
+          aria-label="Previous reviews" aria-controls="vashqTestimonialMarquee">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="vashq-review-nav vashq-review-nav--next" id="vashqReviewNext"
+          aria-label="Next reviews" aria-controls="vashqTestimonialMarquee">
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+
         <!-- Infinite Marquee -->
         <div class="vashq-testimonial-marquee" id="vashqTestimonialMarquee" role="region"
           aria-roledescription="carousel" aria-label="Customer reviews">
@@ -1849,25 +1862,6 @@
           </div>
 
         </div>
-
-
-        <!-- Review controls -->
-        <div class="vashq-review-controls">
-
-          <button type="button" class="vashq-review-nav" id="vashqReviewPrev" aria-label="Previous reviews"
-            aria-controls="vashqTestimonialMarquee">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-          </button>
-
-          <button type="button" class="vashq-write-review" data-bs-toggle="modal" data-bs-target="#reviewModal">
-            <i class="bi bi-pencil-square" aria-hidden="true"></i>
-            <span>Write a Review</span>
-          </button>
-
-          <button type="button" class="vashq-review-nav" id="vashqReviewNext" aria-label="Next reviews"
-            aria-controls="vashqTestimonialMarquee">
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </button>
 
         </div>
 
@@ -2443,7 +2437,7 @@
 
               <p>
                 Tell other businesses how VASHQ has worked for you.
-                Your review will appear on this page right away.
+                Your review will appear in our customer testimonials.
               </p>
 
             </div>
@@ -2632,21 +2626,22 @@
             </div>
 
             <span class="vashq-demo-eyebrow">
-              REVIEW PUBLISHED
+              REVIEW RECEIVED
             </span>
 
-            <h2 id="reviewSuccessTitle">Thank You for Your Review!</h2>
+            <h2 id="reviewSuccessTitle">Thank you for sharing your experience with VASHQ!</h2>
 
             <p>
-              Your feedback means a lot to us.
+              Your feedback means a lot to us.<br>
+              Taking you back to the homepage&hellip;
             </p>
 
-            <button type="button" class="vashq-demo-submit" data-bs-dismiss="modal">
+            <a href="./" id="reviewHomeLink" class="vashq-demo-submit">
 
-              Done
-              <i class="bi bi-check-lg" aria-hidden="true"></i>
+              Back to Home
+              <i class="bi bi-house-door" aria-hidden="true"></i>
 
-            </button>
+            </a>
 
           </div>
 

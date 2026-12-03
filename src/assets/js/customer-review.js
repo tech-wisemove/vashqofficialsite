@@ -297,6 +297,9 @@ function init() {
 
     /* ---------- single API request ---------- */
 
+    // Loading state: the hardcoded testimonials stay visible meanwhile
+    marqueeElement.setAttribute("aria-busy", "true");
+
     fetchReviews()
         .then(function (reviews) {
 
@@ -313,6 +316,9 @@ function init() {
 
             // Network or server failure: hardcoded testimonials stay
             console.warn("VASHQ reviews could not be loaded:", error.message);
+        })
+        .finally(function () {
+            marqueeElement.setAttribute("aria-busy", "false");
         });
 }
 
