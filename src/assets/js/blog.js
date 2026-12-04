@@ -5293,82 +5293,131 @@ A well-maintained car does not depend on one expensive treatment. It depends on 
 ];
 
 /* ==========================================
+
    2. GET HTML ELEMENTS
+
 ========================================== */
 
 const vebLeft = document.getElementById("vebLeft");
+
 const vebCenter = document.getElementById("vebCenter");
+
 const vebArticle = document.getElementById("vebArticle");
 
 /* ==========================================
+
    3. LAST OPENED STORAGE
+
 ========================================== */
 
 const BLOG_STORAGE_KEY = "vashq_blog_last_opened";
 
 function getBlogOpeningTimes() {
+
   try {
+
     const savedTimes = localStorage.getItem(BLOG_STORAGE_KEY);
 
     const parsedTimes = savedTimes ? JSON.parse(savedTimes) : {};
 
     return parsedTimes &&
+
       typeof parsedTimes === "object" &&
+
       !Array.isArray(parsedTimes)
+
       ? parsedTimes
+
       : {};
+
   } catch (error) {
+
     console.warn("Could not read blog history:", error);
 
     return {};
+
   }
+
 }
 
 /* ==========================================
+
    4. LAST OPENED TEXT
+
 ========================================== */
 
 function getLastOpenedText(blogId) {
+
   const openingTimes = getBlogOpeningTimes();
+
   const previousTime = openingTimes[blogId];
 
   if (!previousTime) {
+
     return "First visit";
+
   }
 
   const elapsedSeconds = Math.max(
+
     0,
-    Math.floor((Date.now() - previousTime) / 1000),
+
+    Math.floor((Date.now() - previousTime) / 1000)
+
   );
 
   if (elapsedSeconds < 60) {
+
     return `Last opened ${elapsedSeconds} ${
+
       elapsedSeconds === 1 ? "second" : "seconds"
+
     } ago`;
+
   }
 
   if (elapsedSeconds < 3600) {
+
     const minutes = Math.floor(elapsedSeconds / 60);
 
-    return `Last opened ${minutes} ${minutes === 1 ? "minute" : "minutes"} ago`;
+    return `Last opened ${minutes} ${
+
+      minutes === 1 ? "minute" : "minutes"
+
+    } ago`;
+
   }
 
   if (elapsedSeconds < 86400) {
+
     const hours = Math.floor(elapsedSeconds / 3600);
 
-    return `Last opened ${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+    return `Last opened ${hours} ${
+
+      hours === 1 ? "hour" : "hours"
+
+    } ago`;
+
   }
 
   const days = Math.floor(elapsedSeconds / 86400);
 
-  return `Last opened ${days} ${days === 1 ? "day" : "days"} ago`;
+  return `Last opened ${days} ${
+
+    days === 1 ? "day" : "days"
+
+  } ago`;
+
 }
 
 /* ==========================================
+
    5. SAVE BLOG OPENING TIME
+
 ========================================== */
 
 function saveBlogOpeningTime(blogId) {
+
   if (blogId === undefined || blogId === null) return;
 
   const openingTimes = getBlogOpeningTimes();
@@ -5376,318 +5425,449 @@ function saveBlogOpeningTime(blogId) {
   openingTimes[blogId] = Date.now();
 
   try {
-    localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(openingTimes));
+
+    localStorage.setItem(
+
+      BLOG_STORAGE_KEY,
+
+      JSON.stringify(openingTimes)
+
+    );
+
   } catch (error) {
+
     console.warn("Could not save blog history:", error);
+
   }
+
 }
 
 /* ==========================================
+
    6. INITIAL BLOG DISTRIBUTION
 
-   LAST BLOG IN ARRAY = CENTER
-   ALL OTHER BLOGS = LEFT
 ========================================== */
 
-// The most recently added blog opens in the center.
+let activeBlog = blogData.length
 
-let activeBlog = blogData.length ? blogData[blogData.length - 1] : null;
+  ? blogData[blogData.length - 1]
 
-// Every other blog stays on the left side.
+  : null;
 
 let leftBlogs = blogData.slice(0, -1);
 
 /* ==========================================
+
    7. IMAGE HTML
+
 ========================================== */
 
 function vebImage(url, alt) {
+
   return `
-        <img
-            src="${url}"
-            alt="${alt}"
-            loading="lazy"
-            onerror="this.style.display='none'"
-        >
-    `;
+
+    <img
+
+      src="${url}"
+
+      alt="${alt}"
+
+      loading="lazy"
+
+      onerror="this.style.display='none'"
+
+    >
+
+  `;
+
 }
 
 /* ==========================================
-   8. RENDER LEFT BLOGS ONLY
+
+   8. RENDER LEFT BLOGS
+
 ========================================== */
 
 function renderSideBlogs() {
+
   if (!vebLeft) return;
 
   function createPreview(blog, index) {
+
     return `
 
-            <button
-                type="button"
-                class="veb-preview"
-                data-blog-id="${blog.id}"
-                aria-label="Open ${blog.title}"
-            >
+      <button
 
-                <div class="veb-preview-image">
+        type="button"
 
-                    ${vebImage(blog.image, blog.title)}
+        class="veb-preview"
 
-                </div>
+        data-blog-id="${blog.id}"
 
-                <span class="veb-preview-title">
+        aria-label="Open ${blog.title}"
 
-                    ${blog.title}
+      >
 
-                </span>
+        <div class="veb-preview-image">
 
-                <span class="veb-preview-number">
+          ${vebImage(blog.image, blog.title)}
 
-                    ARTICLE ${String(index + 1).padStart(2, "0")}
+        </div>
 
-                </span>
+        <span class="veb-preview-title">
 
-            </button>
+          ${blog.title}
 
-        `;
+        </span>
+
+        <span class="veb-preview-number">
+
+          ARTICLE ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+      </button>
+
+    `;
+
   }
 
-  vebLeft.innerHTML = leftBlogs.map(createPreview).join("");
+  vebLeft.innerHTML = leftBlogs
+
+    .map(createPreview)
+
+    .join("");
+
 }
 
 /* ==========================================
-   9. RENDER CENTER ARTICLE
+
+   9. RENDER BLOG CONTENT
+
 ========================================== */
 
 function renderBlogContent(content) {
+
   const source = content || "";
 
   try {
+
     const markedLib = globalThis.marked;
+
     const purifyLib = globalThis.DOMPurify;
 
-    if (typeof markedLib === "undefined" || typeof purifyLib === "undefined") {
+    if (
+
+      typeof markedLib === "undefined" ||
+
+      typeof purifyLib === "undefined"
+
+    ) {
+
       throw new Error("Markdown renderer is unavailable");
+
     }
 
     const parse = typeof markedLib.parse === "function"
+
       ? markedLib.parse.bind(markedLib)
+
       : typeof markedLib === "function"
+
         ? markedLib
+
         : null;
 
     if (!parse) {
+
       throw new Error("Markdown renderer is unavailable");
+
     }
 
     const rendered = parse(source);
 
     if (!rendered || typeof rendered.then === "function") {
+
       throw new Error("Markdown renderer is unavailable");
+
     }
 
     return purifyLib.sanitize(rendered);
+
   } catch (error) {
+
     console.warn("Could not render blog markdown:", error);
 
     const escaped = source
+
       .replace(/&/g, "&amp;")
+
       .replace(/</g, "&lt;")
+
       .replace(/>/g, "&gt;");
 
-    return `<p>${escaped.replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+    return `<p>${escaped
+
+      .replace(/\n{2,}/g, "</p><p>")
+
+      .replace(/\n/g, "<br>")}</p>`;
+
   }
+
 }
 
+/* ==========================================
+
+   10. RENDER CENTER ARTICLE
+
+========================================== */
+
 function renderActiveBlog() {
+
   if (!activeBlog || !vebArticle) return;
 
   vebArticle.innerHTML = `
 
-        <article class="veb-article">
+    <article class="veb-article">
 
-            <!-- CATEGORY -->
+      <span class="veb-article-category">
 
-            <span class="veb-article-category">
+        ${activeBlog.category}
 
-                ${activeBlog.category}
+      </span>
 
-            </span>
+      <h1 class="veb-article-title">
 
+        ${activeBlog.title}
 
-            <!-- HEADLINE -->
+      </h1>
 
-            <h1 class="veb-article-title">
+      <div class="veb-article-meta">
 
-                ${activeBlog.title}
+        <span>${activeBlog.date}</span>
 
-            </h1>
+        <span class="veb-meta-dot"></span>
 
+        <span
 
-            <!-- DATE AND LAST OPENED TIME -->
+          class="veb-last-opened"
 
-            <div class="veb-article-meta">
+          id="vebLastOpened"
 
-                <span>
+        >
 
-                    ${activeBlog.date}
+          ${getLastOpenedText(activeBlog.id)}
 
-                </span>
+        </span>
 
-                <span class="veb-meta-dot"></span>
+      </div>
 
-                <span
-                    class="veb-last-opened"
-                    id="vebLastOpened"
-                >
+      <div class="veb-hero-image">
 
-                    ${getLastOpenedText(activeBlog.id)}
+        ${vebImage(activeBlog.image, activeBlog.title)}
 
-                </span>
+      </div>
 
-            </div>
+      <div class="veb-article-content">
 
+        ${renderBlogContent(activeBlog.content)}
 
-            <!-- MAIN IMAGE -->
+      </div>
 
-            <div class="veb-hero-image">
+    </article>
 
-                ${vebImage(activeBlog.image, activeBlog.title)}
+  `;
 
-            </div>
-
-
-            <!-- COMPLETE BLOG CONTENT -->
-
-            <div class="veb-article-content">
-    ${renderBlogContent(activeBlog.content)}
-</div>
-
-        </article>
-
-    `;
 }
 
 /* ==========================================
-   10. SWITCH BLOG
+
+   11. AUTO SCROLL TO ACTIVE BLOG
+
+   WORKS ON MOBILE, TABLET AND DESKTOP
+
+========================================== */
+
+function scrollToActiveBlog() {
+
+  if (!vebCenter) return;
+
+  // Wait until the browser updates the new article layout.
+
+  requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+      const blogPosition =
+
+        vebCenter.getBoundingClientRect().top +
+
+        window.scrollY;
+
+      const headerOffset = 20;
+
+      window.scrollTo({
+
+        top: Math.max(0, blogPosition - headerOffset),
+
+        behavior: "smooth"
+
+      });
+
+    });
+
+  });
+
+}
+
+/* ==========================================
+
+   12. SWITCH BLOG
 
    CLICKED BLOG MOVES TO CENTER
+
    PREVIOUS CENTER BLOG MOVES TO LEFT
+
 ========================================== */
 
 function switchBlog(blogId) {
+
   const selectedIndex = leftBlogs.findIndex(
-    (blog) => blog.id === Number(blogId),
+
+    (blog) => blog.id === Number(blogId)
+
   );
 
   if (selectedIndex === -1) return;
 
-  // Get selected blog from left side.
-
   const selectedBlog = leftBlogs[selectedIndex];
-
-  // Keep the current center blog.
 
   const previousActiveBlog = activeBlog;
 
-  // Move selected blog to center.
+  // Update active blog.
 
   activeBlog = selectedBlog;
 
-  // Move previous center blog to the end of left list.
+  // Remove selected blog from left list.
 
   leftBlogs.splice(selectedIndex, 1);
 
+  // Move previous active blog to left list.
+
   if (previousActiveBlog) {
+
     leftBlogs.push(previousActiveBlog);
+
   }
 
-  // Update left previews.
+  // Update left blog previews.
 
   renderSideBlogs();
 
   // Restart switching animation.
 
   if (vebCenter) {
+
     vebCenter.classList.remove("veb-switching");
 
     void vebCenter.offsetWidth;
 
     vebCenter.classList.add("veb-switching");
+
   }
 
-  // Update center content.
+  // Render selected blog.
 
   renderActiveBlog();
 
-  // Reset center scroll position.
+  // Reset internal article scroll.
 
   if (vebArticle) {
+
     vebArticle.scrollTop = 0;
+
   }
 
-  // Save new blog opening time.
+  // Save opening time.
 
   saveBlogOpeningTime(activeBlog.id);
 
-  // On mobile/tablet stacked layout, scroll up to the selected article
-  if (window.innerWidth <= 991 && vebCenter) {
-    vebCenter.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  // Automatically scroll to the new blog starting position.
+
+  scrollToActiveBlog();
+
 }
 
 /* ==========================================
-   11. LEFT BLOG CLICK EVENT
+
+   13. LEFT BLOG CLICK EVENT
+
 ========================================== */
 
 if (vebLeft) {
+
   vebLeft.addEventListener("click", function (event) {
+
     const preview = event.target.closest("[data-blog-id]");
 
     if (!preview) return;
 
     switchBlog(preview.dataset.blogId);
+
   });
+
 }
 
 /* ==========================================
-   12. INITIALIZE BLOG SECTION
+
+   14. INITIALIZE BLOG SECTION
+
 ========================================== */
 
 function initializeBlogSection() {
+
   if (!vebLeft || !vebCenter || !vebArticle) {
+
     console.error("VASHQ Blog section elements not found.");
 
     return;
+
   }
 
   if (!blogData.length) {
+
     vebArticle.innerHTML = "<p>No blogs available.</p>";
 
     vebLeft.innerHTML = "";
 
     return;
+
   }
 
-  // Render all remaining blogs on the left.
+  // Render remaining blogs.
 
   renderSideBlogs();
 
-  // Render the latest blog in the center.
+  // Render latest blog.
 
   renderActiveBlog();
 
-  // Save the opening time of the active blog.
+  // Save opening time.
 
   saveBlogOpeningTime(activeBlog.id);
+
 }
 
 /* ==========================================
-   START BLOG SYSTEM
+
+   15. START BLOG SYSTEM
+
 ========================================== */
 
 initializeBlogSection();
 
 /* ==========================================
+
    END VASHQ EDITORIAL BLOG SYSTEM
+
 ========================================== */
