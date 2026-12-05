@@ -55,21 +55,23 @@ export default defineConfig({
           )
         : resolve(__dirname, 'src/index.html'),
          output: {
-          chunkFileNames: 'assets/js/[name].js',
-          entryFileNames: 'assets/js/[name].js',
+          // Content hash so each deploy gets new JS/CSS URLs.
+          // Same filenames were cached by the browser and hid style/script updates.
+          chunkFileNames: 'assets/js/[name]-[hash].js',
+          entryFileNames: 'assets/js/[name]-[hash].js',
 
           assetFileNames: ({name}) => {
-            if (/\.(gif|jpe?g|png|svg)$/.test(name ?? '')){
+            if (/\.(gif|jpe?g|png|svg|webp)$/.test(name ?? '')){
                 return 'assets/images/[name][extname]';
             }
 
             if (/\.css$/.test(name ?? '')) {
-                return 'assets/css/[name][extname]';
+                return 'assets/css/[name]-[hash][extname]';
             }
 
             // default value
             // ref: https://rollupjs.org/guide/en/#outputassetfilenames
-            return 'assets/[name][extname]';
+            return 'assets/[name]-[hash][extname]';
           },
 
 
